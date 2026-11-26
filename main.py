@@ -17,8 +17,13 @@ pengakuan absurd, punch jam 3 pagi.
 
 TEXT = "fix: removed the console.log that fixed the bug. the bug is back. the log stays. it is 3am"
 
+# Batas panjang bounty: 1-139 karakter. TEXT dipilih 90 karakter, jauh
+# di bawah batas, karena tie-break juri memakai bytes: lebih pendek
+# lebih baik, jadi setiap karakter di bawah 139 adalah keunggulan.
+MAX_LEN = 139
 
-def check_len(text, lo=1, hi=139):
+
+def check_len(text, lo=1, hi=MAX_LEN):
     """Pastikan panjang teks dalam batas bounty (1-139 karakter)."""
     assert lo <= len(text) <= hi, f"panjang {len(text)} di luar {lo}-{hi}"
     return len(text)
